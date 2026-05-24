@@ -299,28 +299,6 @@ def analyze(transcript: str, criteria: list) -> dict:
 
 ---
 
-## README.md
-
-Должен содержать:
-
-```bash
-# Установка и запуск
-
-# Backend
-cd backend
-pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-...
-python seed.py          # заполнить тестовые данные
-uvicorn main:app --reload --port 8000
-
-# Frontend
-cd frontend
-npm install
-npm run dev             # http://localhost:5173
-```
-
----
-
 ## Что НЕ нужно в MVP
 
 - Авторизация и роли
@@ -333,13 +311,40 @@ npm run dev             # http://localhost:5173
 
 ## Установка и запуск
 
+### 1. Backend
+
 ```bash
-# Backend
 cd backend
 uv pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-...
-uv run python seed.py          # заполнить тестовые данные
-uv run uvicorn backend.main:app --reload --port 8000  # запускать из корня проекта
+```
+
+### 2. Настройка окружения
+
+```bash
+cp .env.example .env
+# Отредактируйте .env — укажите свой API-ключ
+```
+
+Поддерживаемые переменные окружения:
+
+| Переменная | Описание | По умолчанию |
+|---|---|---|
+| `LLM_PROVIDER` | `anthropic` или `openai` | `anthropic` |
+| `ANTHROPIC_API_KEY` | Ключ Anthropic API | — |
+| `OPENAI_API_KEY` | Ключ OpenAI API | — |
+| `LLM_MODEL` | Модель LLM | зависит от провайдера |
+| `LLM_MAX_TOKENS` | Макс. токенов в ответе | `2000` |
+
+> **Демо без ключа:** после `seed.py` в базе есть тестовые данные с готовым анализом — UI можно смотреть без настройки LLM-провайдера.
+
+### 3. Запуск
+
+```bash
+# Seed-данные (из корня проекта)
+uv run python seed.py
+
+# Backend (из корня проекта)
+uv run uvicorn backend.main:app --reload --port 8000
 
 # Frontend
 cd frontend

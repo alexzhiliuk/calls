@@ -36,28 +36,37 @@ export default function NewCall() {
   return (
     <>
       <h1>Новый звонок</h1>
-      <form onSubmit={handleSubmit} style={{ maxWidth: 700 }}>
-        <div className="form-group">
-          <label>Менеджер</label>
-          <select value={managerId} onChange={e => setManagerId(e.target.value)}>
-            {managers.map(m => (
-              <option key={m.id} value={m.id}>{m.name}</option>
-            ))}
-          </select>
+      <div className="form-card">
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>Менеджер</label>
+            <select value={managerId} onChange={e => setManagerId(e.target.value)}>
+              {managers.map(m => (
+                <option key={m.id} value={m.id}>{m.name}</option>
+              ))}
+            </select>
+          </div>
+          <div className="form-group">
+            <label>Транскрипт звонка</label>
+            <textarea
+              value={transcript}
+              onChange={e => setTranscript(e.target.value)}
+              placeholder="Менеджер: Добрый день, компания Планета ТОП...&#10;Клиент: Здравствуйте..."
+            />
+          </div>
+          <button className="btn" type="submit" disabled={loading || !transcript.trim()}>
+            {loading
+              ? <span className="loading-dots"><span></span><span></span><span></span></span>
+              : 'Анализировать'}
+          </button>
+        </form>
+      </div>
+      {loading && (
+        <div className="loader">
+          <div className="loader-pulse" />
+          AI анализирует звонок, это может занять несколько секунд...
         </div>
-        <div className="form-group">
-          <label>Транскрипт звонка</label>
-          <textarea
-            value={transcript}
-            onChange={e => setTranscript(e.target.value)}
-            placeholder="Менеджер: Добрый день, компания Планета ТОП...&#10;Клиент: Здравствуйте..."
-          />
-        </div>
-        <button className="btn" type="submit" disabled={loading || !transcript.trim()}>
-          {loading ? 'Анализируем...' : 'Анализировать'}
-        </button>
-      </form>
-      {loading && <div className="loader">AI анализирует звонок, это может занять несколько секунд...</div>}
+      )}
     </>
   )
 }
